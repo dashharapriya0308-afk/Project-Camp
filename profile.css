@@ -1,0 +1,508 @@
+/* ============================================
+   PROFILE PAGE STYLES — Project Camp
+   Color palette matched to Dashboard theme.
+   ============================================ */
+
+/* ----- CSS Custom Properties (Design Tokens) ----- */
+:root {
+    --bg-page: #FFFFFF;
+    --sidebar-from: #0F172A;
+    --sidebar-to: #111827;
+    --sidebar-active: #123A5A;
+    --btn-primary: #3B82F6;
+    --btn-accent: #06B6D4;
+    --input-bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --card-border: #E5E7EB;
+    --text-heading: #111827;
+    --text-secondary: #6B7280;
+    --font-family: 'Inter', sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-soft: 0 4px 24px rgba(15, 23, 42, 0.08);
+    --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ----- Reset & Base ----- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-page);
+    color: var(--text-heading);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ============================================
+   NAVIGATION BAR
+   ============================================ */
+.profile-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    background: linear-gradient(135deg, var(--sidebar-from), var(--sidebar-to));
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.15);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.nav-brand i {
+    font-size: 1.4rem;
+    color: var(--btn-accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+    background: var(--sidebar-active);
+    color: #FFFFFF;
+}
+
+.nav-logout:hover {
+    background: rgba(239, 68, 68, 0.18);
+    color: #FCA5A5;
+}
+
+
+/* ============================================
+   MAIN LAYOUT
+   ============================================ */
+.profile-main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 3rem 1.5rem 4rem;
+    min-height: calc(100vh - 64px);
+    background: #F9FAFB;
+}
+
+
+/* ============================================
+   PROFILE CARD
+   ============================================ */
+.profile-card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 2.5rem 2rem;
+    animation: cardSlideIn 0.5s var(--transition-smooth) both;
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-card:hover {
+    box-shadow: var(--shadow-hover);
+    transition: box-shadow var(--transition-smooth);
+}
+
+
+/* ============================================
+   PROFILE HEADER (Avatar + Name + Email)
+   ============================================ */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Avatar --- */
+.avatar-wrapper {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--btn-primary), var(--btn-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+    user-select: none;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 24px rgba(59, 130, 246, 0.4);
+}
+
+.avatar-status {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #22C55E;
+    border: 2.5px solid var(--card-bg);
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25);
+}
+
+/* --- Display Name & Email --- */
+.profile-display-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+}
+
+.profile-display-email {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+
+/* ============================================
+   DIVIDER
+   ============================================ */
+.profile-divider {
+    height: 1px;
+    background: var(--card-border);
+    margin: 1.25rem 0 1.5rem;
+}
+
+
+/* ============================================
+   STATUS MESSAGE
+   ============================================ */
+.profile-message {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    animation: messageFadeIn 0.3s ease both;
+}
+
+.profile-message.success {
+    background: #F0FDF4;
+    color: #166534;
+    border: 1px solid #BBF7D0;
+}
+
+.profile-message.error {
+    background: #FEF2F2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+@keyframes messageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================================
+   PROFILE FORM
+   ============================================ */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* --- Form Group --- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.form-group label i {
+    font-size: 0.78rem;
+    color: var(--btn-primary);
+}
+
+/* --- Inputs --- */
+.form-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-family);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text-heading);
+    background: var(--input-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group input::placeholder {
+    color: #9CA3AF;
+}
+
+.form-group input:focus {
+    border-color: var(--btn-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    background: #FFFFFF;
+}
+
+.form-group input:disabled {
+    color: var(--text-secondary);
+    background: #F1F5F9;
+    border-color: var(--card-border);
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* --- Field Hint --- */
+.field-hint {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.15rem;
+}
+
+.field-hint i {
+    font-size: 0.68rem;
+    color: #9CA3AF;
+}
+
+
+/* ============================================
+   FORM ACTIONS (Buttons)
+   ============================================ */
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.78rem 1.5rem;
+    font-family: var(--font-family);
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background var(--transition-fast),
+                transform var(--transition-fast),
+                box-shadow var(--transition-fast);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* Primary Save Button */
+.btn-save {
+    background: var(--btn-primary);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+}
+
+.btn-save:hover {
+    background: #2563EB;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+}
+
+/* Cancel Button */
+.btn-cancel {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1.5px solid var(--card-border);
+}
+
+.btn-cancel:hover {
+    background: #F3F4F6;
+    color: var(--text-heading);
+    border-color: #D1D5DB;
+}
+
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* --- Tablets & small laptops (≤768px) --- */
+@media (max-width: 768px) {
+    .profile-nav {
+        padding: 0 1.25rem;
+    }
+
+    .profile-main {
+        padding: 2rem 1rem 3rem;
+    }
+
+    .profile-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 1.65rem;
+    }
+
+    .profile-display-name {
+        font-size: 1.3rem;
+    }
+}
+
+/* --- Mobile (≤480px) --- */
+@media (max-width: 480px) {
+    .profile-nav {
+        padding: 0 1rem;
+        height: 56px;
+    }
+
+    .nav-brand {
+        font-size: 1.1rem;
+    }
+
+    .nav-brand i {
+        font-size: 1.2rem;
+    }
+
+    .nav-link span {
+        display: none;
+    }
+
+    .nav-link i {
+        font-size: 1.15rem;
+    }
+
+    .profile-main {
+        padding: 1.25rem 0.75rem 2rem;
+    }
+
+    .profile-card {
+        padding: 1.75rem 1.25rem;
+        border-radius: var(--radius-md);
+    }
+
+    .avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 1.5rem;
+    }
+
+    .avatar-status {
+        width: 12px;
+        height: 12px;
+    }
+
+    .profile-display-name {
+        font-size: 1.2rem;
+    }
+
+    .profile-display-email {
+        font-size: 0.85rem;
+    }
+
+    .form-group input {
+        padding: 0.65rem 0.85rem;
+        font-size: 0.9rem;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 0.72rem 1rem;
+    }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Project Camp</title>
+    <meta name="description" content="View and manage your Project Camp profile settings.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="profile.css">
+    <script type="module" src="profile.js"></script>
+</head>
+
+<body>
+
+    <!-- ===== Top Navigation Bar ===== -->
+    <nav class="profile-nav" id="profileNav">
+        <div class="nav-brand">
+            <i class="fas fa-campground"></i>
+            <span>Project Camp</span>
+        </div>
+        <div class="nav-links">
+            <button id="navLogout" class="nav-link nav-logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== Main Profile Content ===== -->
+    <main class="profile-main">
+
+        <!-- Profile Card -->
+        <div class="profile-card" id="profileCard">
+
+            <!-- Profile Header: Avatar + Name + Email -->
+            <div class="profile-header">
+                <div class="avatar-wrapper">
+                    <div class="avatar" id="profileAvatar">
+                        <!-- JS will inject user initials here -->
+                    </div>
+                    <span class="avatar-status" title="Online"></span>
+                </div>
+                <h1 class="profile-display-name" id="displayName">Loading...</h1>
+                <p class="profile-display-email" id="displayEmail">Loading...</p>
+            </div>
+
+            <!-- Divider -->
+            <div class="profile-divider"></div>
+
+            <!-- Status Message -->
+            <div id="profileMessage" class="profile-message" style="display:none;"></div>
+
+            <!-- Editable Profile Form -->
+            <form id="profileForm" class="profile-form">
+                <div class="form-group">
+                    <label for="profileFirstName">
+                        <i class="fas fa-user"></i> First Name
+                    </label>
+                    <input type="text" id="profileFirstName" placeholder="Enter your first name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileLastName">
+                        <i class="fas fa-user-tag"></i> Last Name
+                    </label>
+                    <input type="text" id="profileLastName" placeholder="Enter your last name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileEmail">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="profileEmail" placeholder="Email" disabled>
+                    <small class="field-hint">
+                        <i class="fas fa-lock"></i> Email is linked to your account and cannot be changed.
+                    </small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancelEdit" class="btn btn-cancel">
+                        <i class="fas fa-undo"></i> cancel
+                    </button>
+                    <button type="submit" id="saveProfile" class="btn btn-save">
+                        <i class="fas fa-check-circle"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+
+        </div>
+        <!-- /Profile Card -->
+
+    </main>
+
+</body>
+
+</html>
